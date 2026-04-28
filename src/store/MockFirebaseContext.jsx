@@ -1,4 +1,5 @@
 import { createContext, useContext, useState } from 'react';
+import { apiUrl } from '../config/api';
 
 const CrisisContext = createContext();
 
@@ -27,7 +28,7 @@ export const CrisisProvider = ({ children }) => {
 
     // --- REAL BACKEND CONNECTION ---
     // This sends the data to your Render cloud to trigger DB storage and the Nodemailer emails!
-    fetch('https://crisisguard-backend.onrender.com/api/auth/register', {
+    fetch(apiUrl('/api/auth/register'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ role, ...details })
@@ -126,7 +127,7 @@ export const CrisisProvider = ({ children }) => {
 
     // --- REAL BACKEND CONNECTION (GOOGLE GEMINI AI) ---
     // This securely pings your Render server to trigger the Gemini AI Analysis 
-    fetch('https://crisisguard-backend.onrender.com/api/sos', {
+    fetch(apiUrl('/api/sos'), {
        method: 'POST',
        headers: { 'Content-Type': 'application/json' },
        body: JSON.stringify({ guestId: user?.id || 'unknown', description, location })

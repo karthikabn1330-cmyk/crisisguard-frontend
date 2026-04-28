@@ -25,3 +25,8 @@ dist-ssr
 
 # Backend Directory Exclusion
 backend/
+
+# Environment files
+.env
+.env.*
+!.env.example
